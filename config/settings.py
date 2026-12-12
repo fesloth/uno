@@ -37,16 +37,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-<<<<<<< HEAD
     
     'game',
-=======
-<<<<<<< HEAD
-=======
-    
-    'game',
->>>>>>> 072d0d65c66f81add1a10d8d747b59e698b04e66
->>>>>>> 32e7a70d99609479d18367bcf313dd6cb2cbf9f8
 ]
 
 MIDDLEWARE = [
@@ -64,10 +56,11 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'game'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
+                'django.template.context_processors.debug',
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
