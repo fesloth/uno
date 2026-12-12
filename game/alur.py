@@ -38,3 +38,24 @@ def mainkan_kartu(state, pemain, kartu_dimainkan, warna_baru):
     if kartu_dimainkan[1] in ("+2", "+4"):
         ambil_ke_tangan(state, state["giliran"], int(kartu_dimainkan[1]))
         state["giliran"] = (state["giliran"] + 1) % 3
+        
+# bagian glorii
+def giliran_anda(state):
+    return state["pemenang"] < 0 and state["giliran"] == 0
+
+def aksi_ambil(state):
+    if giliran_anda(state):
+        state["catatan"] = []
+        ambil_ke_tangan(state, 0, 1)
+        state["giliran"] = 1
+
+def aksi_main(state, nomor, warna_baru):
+    tangan = state["tangan"][0]
+    if not giliran_anda(state) or nomor < 0 or nomor >= len(tangan):
+        return
+    kartu_dipilih = tangan[nomor]
+    if modul_kartu.kartu_cocok(kartu_dipilih, state["warna_aktif"], state["teratas"][1]):
+        if warna_baru not in modul_kartu.daftar_warna:
+            warna_baru = "merah"
+        state["catatan"] = []
+        mainkan_kartu(state, 0, kartu_dipilih, warna_baru)

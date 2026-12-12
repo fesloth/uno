@@ -45,12 +45,12 @@ def halaman_game(request):
         hasil = ("kalah", "😢", "Anda Kalah")
     pilih = request.GET.get("pilih", "")    # nomor kartu Bebas yang sedang dipilih warnanya
     return render(request, "views/lantai.html", {
-          "state": state,
-    "tangan": tangan,
-    "teratas": modul_kartu.berkas_tengah(state["teratas"], state["warna_aktif"]),
-    "warna": modul_kartu.daftar_warna,
-    "anda": state["giliran"] == 0,
-    "mulai": "mulai" in request.GET,
-    "pilih": pilih if pilih.isdigit() else "",
-    "hasil": hasil,
+        "state": state,
+        "tangan": tangan,
+        "teratas": modul_kartu.berkas_tengah(state["teratas"], state["warna_aktif"]),
+        "warna": modul_kartu.daftar_warna,
+        "anda": alur.giliran_anda(state),
+        "mulai": "mulai" in request.GET,
+        "pilih": pilih if pilih.isdigit() else "",
+        "hasil": hasil,
     })
