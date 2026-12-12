@@ -10,7 +10,25 @@
 </head>
 
 <body class="lantai{% if mulai %} mulai{% endif %}">
+  <!-- Tombol keluar di pojok kanan atas -->
+  <a class="keluar" href="#" onclick="bukaPopup(); return false;">
+    ✕ Keluar
+  </a>
 
+  <div class="popup" id="popupKeluar">
+    <div class="popup-box">
+      <div class="popup-icon">
+        <img src="{{ asset }}scene/logo.png" alt="UNO Logo">
+      </div>
+      <h2>Keluar dari Game?</h2>
+      <p>Apakah kamu yakin ingin keluar dari permainan UNO?</p>
+
+      <div class="popup-tombol">
+        <button class="btn-batal" onclick="tutupPopup()">Batal</button>
+        <a class="btn-keluar" href="?a=keluar">Ya, Keluar</a>
+      </div>
+    </div>
+  </div>
   <!-- 3 karakter masuk saat game dimulai. Kalau file belum ada, otomatis disembunyikan -->
   <img class="char cpu1" src="{{ asset }}scene/char_cpu1.png" onerror="this.style.display='none'">
   <img class="char cpu2" src="{{ asset }}scene/char_cpu2.png" onerror="this.style.display='none'">
@@ -68,5 +86,14 @@
   </div>
   {% endif %}
 </body>
+<script>
+  function bukaPopup() {
+    document.getElementById("popupKeluar").classList.add("aktif");
+  }
+
+  function tutupPopup() {
+    document.getElementById("popupKeluar").classList.remove("aktif");
+  }
+</script>
 
 </html>

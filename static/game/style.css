@@ -21,7 +21,7 @@ body.lantai { background-image: url(asset/scene/bg_lantai.png); }
 
 /* CPU1: pojok kanan atas banget */
 .cpu1 {
-        top: 20vh;
+    top: 20vh;
     right: -11vw;
     height: 75vh;
     rotate: 90deg;
@@ -30,7 +30,7 @@ body.lantai { background-image: url(asset/scene/bg_lantai.png); }
 /* CPU2: pojok kiri atas banget */
 .cpu2 {
     left: -11vw;
-    top: 20vh;
+    top: 22.5vh;
     height: 75vh;
     rotate: -90deg;
 }
@@ -44,14 +44,135 @@ body.lantai { background-image: url(asset/scene/bg_lantai.png); }
     width: 54vw;
 }
 
+/* Tombol keluar */
+.keluar {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    z-index: 10;
+    padding: 10px 18px;
+    background: #dc2626;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.keluar:hover {
+    background: #991b1b;
+    transform: scale(1.05);
+}
+
+/* ---------- Popup Konfirmasi Keluar ---------- */
+.popup {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: #000b;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+.popup.aktif {
+    display: flex;
+    animation: munculPopup .3s ease;
+}
+
+.popup-box {
+    width: 340px;
+    max-width: 85vw;
+    padding: 30px;
+    background: #1c1c1c;
+    border: 2px solid #dc2626;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 0 30px #dc262655;
+}
+
+.popup-icon {
+    margin-bottom: 15px;
+}
+
+.popup-icon img {
+    width: 100px;
+    height: auto;
+    object-fit: contain;
+}
+
+.popup-box h2 {
+    margin: 10px 0;
+    color: #fff;
+    font-size: 24px;
+}
+
+.popup-box p {
+    color: #bbb;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.popup-tombol {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.btn-batal,
+.btn-keluar {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.btn-batal {
+    background: #333;
+    color: white;
+}
+
+.btn-batal:hover {
+    background: #555;
+}
+
+.btn-keluar {
+    background: #dc2626;
+    color: white;
+}
+
+.btn-keluar:hover {
+    background: #991b1b;
+    transform: scale(1.05);
+}
+
+@keyframes munculPopup {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
 .tumpukan { position: absolute; text-align: center; }
 .tumpukan img { width: 150px; display: block; }
-.tumpukan.atas  { top: 5vh; left: calc(50% - 60px); }
-.tumpukan.kiri  { left: 12vw; top: 40vh; }
-.tumpukan.kanan { right: 12vw; top: 40vh; }
-.tumpukan.bawah { bottom: 24vh; left: calc(50% - 60px); }
+.tumpukan.atas  { top: 5vh; left: calc(50% - 70px); }
+.tumpukan.kiri  { left: 12vw; top: 30vh; rotate: 130deg;}
+.tumpukan.kanan { right: 12vw; top: 30vh; rotate: 230deg; }
+.tumpukan.bawah { bottom: 24vh; left: calc(50% - 70px); }
 
-.tengah { position: absolute; top: 30vh; left: calc(50% - 60px); width: 150px; border-radius: 10px; }
+.tengah { position: absolute; top: 30vh; left: calc(50% - 70px); width: 150px; border-radius: 10px; }
 .tengah.merah  { box-shadow: 0 0 25px 10px #e53935; }
 .tengah.kuning { box-shadow: 0 0 25px 10px #fdd835; }
 .tengah.hijau  { box-shadow: 0 0 25px 10px #43a047; }
