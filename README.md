@@ -27,6 +27,12 @@ Proyek ini merupakan tugas kelompok UTS yang bertujuan untuk menerapkan konsep P
 - **Jenis Penilaian:** Ujian Akhir Semester (UAS)
 - **Kelompok:** 4
 
+## ▶️ Menjalankan di Windows
+
+Jalankan `UNOGame.exe` untuk langsung membuka game di browser. File ini sudah menyertakan Python dan dependensi aplikasi, jadi komputer pemain tidak perlu memasang Python atau Django. Data game disimpan di `%LOCALAPPDATA%\UNOGame`.
+
+Untuk membuat executable dari source code, jalankan `build_windows.bat` pada komputer pengembang yang memiliki Python 3. Skrip akan memasang dependensi build dan menghasilkan `dist\UNOGame.exe`.
+
 ---
 
 <div align="center">
