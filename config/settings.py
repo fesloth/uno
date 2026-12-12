@@ -37,8 +37,16 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+<<<<<<< HEAD
     
     'game',
+=======
+<<<<<<< HEAD
+=======
+    
+    'game',
+>>>>>>> 072d0d65c66f81add1a10d8d747b59e698b04e66
+>>>>>>> 32e7a70d99609479d18367bcf313dd6cb2cbf9f8
 ]
 
 MIDDLEWARE = [
