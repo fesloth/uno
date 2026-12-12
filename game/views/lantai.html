@@ -1,0 +1,65 @@
+{% load static %}{% static 'game/asset/' as asset %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNO - Lantai</title>
+  <link rel="stylesheet" href="{% static 'game/style.css' %}">
+</head>
+<body class="lantai{% if mulai %} mulai{% endif %}">
+
+  <!-- 3 karakter masuk saat game dimulai. Kalau file belum ada, otomatis disembunyikan -->
+  <img class="char cpu1" src="{{ asset }}char_cpu1.png" onerror="this.style.display='none'">
+  <img class="char cpu2" src="{{ asset }}char_cpu2.png" onerror="this.style.display='none'">
+  <img class="char anda" src="{{ asset }}char_anda.png" onerror="this.style.display='none'">
+
+  <!-- Tumpukan kartu: atas (dek), kiri (CPU1), kanan (CPU2), bawah (Anda) + jumlah kartunya -->
+  <div class="tumpukan atas"><img src="{{ asset }}kartu/belakang.png" alt="UNO"></div>
+  <div class="tumpukan kiri"><img src="{{ asset }}kartu/belakang.png" alt="UNO"><b>{{ state.tangan.1|length }}</b></div>
+  <div class="tumpukan kanan"><img src="{{ asset }}kartu/belakang.png" alt="UNO"><b>{{ state.tangan.2|length }}</b></div>
+  <div class="tumpukan bawah"><img src="{{ asset }}kartu/belakang.png" alt="UNO"><b>{{ state.tangan.0|length }}</b></div>
+
+  <!-- Kartu teratas di tengah, bersinar sesuai warna aktif -->
+  <img class="tengah {{ state.warna_aktif }}" src="{{ asset }}kartu/{{ teratas }}.png" alt="{{ state.teratas.0 }} {{ state.teratas.1 }}">
+
+  <!-- Catatan apa yang terjadi -->
+  <div class="info">{% for baris in state.catatan %}{{ baris }}<br>{% endfor %}</div>
+
+  {% if state.pemenang >= 0 %}
+    <!-- Ada yang menang: label MENANG, lalu layar akhir -->
+    <div class="menang m{{ state.pemenang }}">MENANG</div>
+    <div class="akhir">
+      <img class="wajah" src="{{ asset }}wajah_{{ hasil.0 }}.png" onerror="this.outerHTML='<div class=emoji>{{ hasil.1 }}</div>'">
+      <h1>{{ hasil.2 }}</h1>
+      <div><a class="tombol" href="?a=baru">Bermain lagi</a><a class="tombol" href="?a=keluar">Keluar</a></div>
+    </div>
+
+  {% elif anda %}
+    <!-- Giliran Anda: layar gelap, kartu dikipas -->
+    <div class="gelap">
+      {% if pilih %}
+        <p>Pilih warna baru</p>
+        <div class="pilih-warna">
+          {% for w in warna %}
+            <a href="?a=main&amp;i={{ pilih }}&amp;w={{ w }}"><img src="{{ asset }}kartu/{{ w }}.png" alt="{{ w }}"></a>
+          {% endfor %}
+        </div>
+        <a class="tombol" href="/">Batal</a>
+      {% else %}
+        <p>Giliran Anda: pilih kartu yang terang</p>
+        <div class="tangan" style="--n:{{ tangan|length }}">
+          {% for nomor, kartu, cocok, berkas in tangan %}
+            {# Kartu Bebas ke layar pilih warna dulu. Kartu tidak cocok diredupkan (tidak bisa diklik) #}
+            <a class="kartu{% if not cocok %} redup{% endif %}"
+               href="{% if kartu.0 == 'bebas' %}?pilih={{ nomor }}{% else %}?a=main&amp;i={{ nomor }}{% endif %}">
+              <img src="{{ asset }}kartu/{{ berkas }}.png" alt="{{ kartu.0 }} {{ kartu.1 }}">
+            </a>
+          {% endfor %}
+        </div>
+        <a class="tombol" href="?a=ambil">Ambil Kartu</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</body>
+</html>
