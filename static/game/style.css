@@ -3,20 +3,18 @@
 html, body { margin: 0; height: 100%; overflow: hidden; font-family: sans-serif; color: #fff;
              background: #145a32 center / cover; }   /* warna cadangan kalau gambar belum ada */
 
+/* ---------- Ami ---------- */
 /* ---------- Menu ---------- */
-body.menu { background-image: url(asset/bg_menu.png); display: flex; flex-direction: column;
+body.menu { background-image: url(asset/scene/bg_menu.png); display: flex; flex-direction: column;
             align-items: center; justify-content: center; }
 .logo { max-width: 60vw; max-height: 45vh; }
 .tombol { display: inline-block; margin: 8px; padding: 10px 28px; background: #fff; color: #000;
           border-radius: 8px; text-decoration: none; font-weight: bold; }
 
-/* ---------- Meja ---------- */
-body.meja { background-image: url(asset/bg_meja.png); }
+/* ---------- Lantai ---------- */
+body.lantai { background-image: url(asset/scene/bg_lantai.png); }
 
-/* ===== Penempatan karakter. Kalau posisi/ukuran belum pas, ubah angka di tiga baris ini saja. =====
-   CPU1 pojok kiri atas, CPU2 pojok kanan atas (diputar menghadap meja), Anda di tengah bawah.
-   Sengaja sedikit keluar layar (angka negatif) supaya terlihat "masuk" dari tepi.
-   rotate: putaran gambar. Kalau file karakter kalian SUDAH miring/terbalik, ganti jadi 0deg. */
+/* ===== Penempatan karakter. */
 .char { position: absolute; }
 .cpu1 { left: -6vw; top: -10vh; height: 72vh; rotate: 155deg; }
 .cpu2 { right: -6vw; top: -10vh; height: 72vh; rotate: -155deg; }
