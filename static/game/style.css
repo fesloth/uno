@@ -1,0 +1,73 @@
+/* Tampilan UNO. Gambar ada di folder asset/ (path relatif terhadap file ini). */
+
+html, body { margin: 0; height: 100%; overflow: hidden; font-family: sans-serif; color: #fff;
+             background: #145a32 center / cover; }   /* warna cadangan kalau gambar belum ada */
+
+/* ---------- Ami ---------- */
+/* ---------- Menu ---------- */
+body.menu { background-image: url(asset/scene/bg_menu.png); display: flex; flex-direction: column;
+            align-items: center; justify-content: center; }
+.logo { max-width: 60vw; max-height: 45vh; }
+.tombol { display: inline-block; margin: 8px; padding: 10px 28px; background: #fff; color: #000;
+          border-radius: 8px; text-decoration: none; font-weight: bold; }
+
+/* ---------- Lantai ---------- */
+body.lantai { background-image: url(asset/scene/bg_lantai.png); }
+
+/* ===== Penempatan karakter. */
+.char { position: absolute; }
+.cpu1 { left: -6vw; top: -10vh; height: 72vh; rotate: 155deg; }
+.cpu2 { right: -6vw; top: -10vh; height: 72vh; rotate: -155deg; }
+.anda { left: 0; right: 0; margin: 0 auto; bottom: -4vh; width: 54vw; }
+
+.tumpukan { position: absolute; text-align: center; }
+.tumpukan img { width: 70px; display: block; }
+.tumpukan.atas  { top: 5vh; left: calc(50% - 35px); }
+.tumpukan.kiri  { left: 12vw; top: 40vh; }
+.tumpukan.kanan { right: 12vw; top: 40vh; }
+.tumpukan.bawah { bottom: 24vh; left: calc(50% - 35px); }
+
+.tengah { position: absolute; top: 34vh; left: calc(50% - 50px); width: 100px; border-radius: 10px; }
+.tengah.merah  { box-shadow: 0 0 25px 10px #e53935; }
+.tengah.kuning { box-shadow: 0 0 25px 10px #fdd835; }
+.tengah.hijau  { box-shadow: 0 0 25px 10px #43a047; }
+.tengah.biru   { box-shadow: 0 0 25px 10px #1e88e5; }
+
+.info { position: fixed; left: 8px; top: 8px; z-index: 5; background: #0008; padding: 6px 10px;
+        border-radius: 6px; font-size: 14px; }
+
+.menang { position: absolute; font-size: 5vh; font-weight: bold; }
+.m1 { left: 2vw; top: 30vh; writing-mode: vertical-rl; }
+.m2 { right: 2vw; top: 30vh; writing-mode: vertical-rl; }
+.m0 { bottom: 2vh; left: calc(50% - 50px); }
+
+/* ---------- Layar gelap saat giliran Anda dan layar akhir ---------- */
+.gelap, .akhir { position: fixed; inset: 0; z-index: 2; background: #000a; display: flex;
+                 flex-direction: column; align-items: center; justify-content: flex-end;
+                 padding-bottom: 3vh; animation: muncul .6s .8s both; }
+.akhir { justify-content: center; padding: 0; animation-delay: 1.5s; }
+.wajah { width: 160px; }
+.emoji { font-size: 110px; }
+
+/* Kartu di tangan: bertumpuk seperti kipas, makin banyak kartu makin rapat */
+.tangan { display: flex; justify-content: center; --w: 110px; margin-bottom: 12px; }
+.kartu { width: var(--w); transition: transform .15s; }
+.kartu img { width: 100%; display: block; }
+.kartu + .kartu { margin-left: min(calc(var(--w) * -.3), calc((92vw - var(--w)) / (var(--n) - 1) - var(--w))); }
+.kartu:hover { transform: translateY(-28px); }      /* kartu yang dipilih naik sedikit */
+.redup { filter: brightness(.35); pointer-events: none; }   /* kartu tidak cocok: gelap, tidak bisa dipilih */
+
+.pilih-warna a { display: inline-block; width: 110px; margin: 8px; transition: transform .15s; }
+.pilih-warna a:hover { transform: translateY(-12px); }
+.pilih-warna img { width: 100%; display: block; }
+
+/* ---------- Animasi saat game baru dimulai ---------- */
+.mulai .cpu1 { animation: dariKiri 1s both; }
+.mulai .cpu2 { animation: dariKanan 1s both; }
+.mulai .anda { animation: dariBawah 1s both; }
+.mulai .tumpukan { animation: muncul .6s 1.3s both; }
+.mulai .tengah { animation: muncul .6s 2.2s both; }
+@keyframes dariKiri { from { translate: -100% -100%; } }
+@keyframes dariKanan { from { translate: 100% -100%; } }
+@keyframes dariBawah { from { translate: 0 100%; } }
+@keyframes muncul { from { opacity: 0; } }
