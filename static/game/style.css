@@ -14,20 +14,44 @@ body.menu { background-image: url(asset/scene/bg_menu.png); display: flex; flex-
 /* ---------- Lantai ---------- */
 body.lantai { background-image: url(asset/scene/bg_lantai.png); }
 
-/* ===== Penempatan karakter. */
-.char { position: absolute; }
-.cpu1 { left: -6vw; top: -10vh; height: 72vh; rotate: 155deg; }
-.cpu2 { right: -6vw; top: -10vh; height: 72vh; rotate: -155deg; }
-.anda { left: 0; right: 0; margin: 0 auto; bottom: -4vh; width: 54vw; }
+.char {
+    position: absolute;
+    object-fit: contain;
+}
+
+/* CPU1: pojok kanan atas banget */
+.cpu1 {
+        top: 20vh;
+    right: -11vw;
+    height: 75vh;
+    rotate: 90deg;
+}
+
+/* CPU2: pojok kiri atas banget */
+.cpu2 {
+    left: -11vw;
+    top: 20vh;
+    height: 75vh;
+    rotate: -90deg;
+}
+
+/* Anda: bawah tengah */
+.anda {
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    bottom: -4vh;
+    width: 54vw;
+}
 
 .tumpukan { position: absolute; text-align: center; }
-.tumpukan img { width: 70px; display: block; }
-.tumpukan.atas  { top: 5vh; left: calc(50% - 35px); }
+.tumpukan img { width: 150px; display: block; }
+.tumpukan.atas  { top: 5vh; left: calc(50% - 60px); }
 .tumpukan.kiri  { left: 12vw; top: 40vh; }
 .tumpukan.kanan { right: 12vw; top: 40vh; }
-.tumpukan.bawah { bottom: 24vh; left: calc(50% - 35px); }
+.tumpukan.bawah { bottom: 24vh; left: calc(50% - 60px); }
 
-.tengah { position: absolute; top: 34vh; left: calc(50% - 50px); width: 100px; border-radius: 10px; }
+.tengah { position: absolute; top: 30vh; left: calc(50% - 60px); width: 150px; border-radius: 10px; }
 .tengah.merah  { box-shadow: 0 0 25px 10px #e53935; }
 .tengah.kuning { box-shadow: 0 0 25px 10px #fdd835; }
 .tengah.hijau  { box-shadow: 0 0 25px 10px #43a047; }
@@ -41,6 +65,7 @@ body.lantai { background-image: url(asset/scene/bg_lantai.png); }
 .m2 { right: 2vw; top: 30vh; writing-mode: vertical-rl; }
 .m0 { bottom: 2vh; left: calc(50% - 50px); }
 
+
 /* ---------- Layar gelap saat giliran Anda dan layar akhir ---------- */
 .gelap, .akhir { position: fixed; inset: 0; z-index: 2; background: #000a; display: flex;
                  flex-direction: column; align-items: center; justify-content: flex-end;
@@ -52,14 +77,14 @@ body.lantai { background-image: url(asset/scene/bg_lantai.png); }
 /* Kartu di tangan: bertumpuk seperti kipas, makin banyak kartu makin rapat */
 .tangan { display: flex; justify-content: center; --w: 110px; margin-bottom: 12px; }
 .kartu { width: var(--w); transition: transform .15s; }
-.kartu img { width: 100%; display: block; }
+.kartu img { width: 150px; display: block; }
 .kartu + .kartu { margin-left: min(calc(var(--w) * -.3), calc((92vw - var(--w)) / (var(--n) - 1) - var(--w))); }
 .kartu:hover { transform: translateY(-28px); }      /* kartu yang dipilih naik sedikit */
 .redup { filter: brightness(.35); pointer-events: none; }   /* kartu tidak cocok: gelap, tidak bisa dipilih */
 
 .pilih-warna a { display: inline-block; width: 110px; margin: 8px; transition: transform .15s; }
 .pilih-warna a:hover { transform: translateY(-12px); }
-.pilih-warna img { width: 100%; display: block; }
+.pilih-warna img { width: 150px; display: block; }
 
 /* ---------- Animasi saat game baru dimulai ---------- */
 .mulai .cpu1 { animation: dariKiri 1s both; }
